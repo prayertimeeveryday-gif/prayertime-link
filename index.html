@@ -1,0 +1,91 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+<meta charset="UTF-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1.0, user-scalable=no" />
+<title>기도시간 — 함께 기도해요</title>
+<meta property="og:title" content="기도시간 — 함께 기도해요" />
+<meta property="og:description" content="공유받은 기도를 내 기도시간 앱에 추가해보세요" />
+<style>
+  * { margin: 0; padding: 0; box-sizing: border-box; }
+  body {
+    font-family: -apple-system, BlinkMacSystemFont, 'Apple SD Gothic Neo', 'Noto Sans KR', sans-serif;
+    background: #3E7B7B;
+    min-height: 100vh;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    padding: 24px;
+  }
+  .card {
+    background: #FFFFFF;
+    border-radius: 24px;
+    padding: 40px 28px 32px;
+    max-width: 360px;
+    width: 100%;
+    text-align: center;
+    box-shadow: 0 12px 40px rgba(0,0,0,0.22);
+  }
+  .logo { font-size: 44px; margin-bottom: 14px; }
+  .brand {
+    font-size: 12px; font-weight: 700; letter-spacing: 2px;
+    color: #3E7B7B; margin-bottom: 18px;
+  }
+  h1 { font-size: 20px; font-weight: 800; color: #171719; margin-bottom: 8px; }
+  p { font-size: 14px; color: #70737C; line-height: 1.6; margin-bottom: 26px; }
+  .btn {
+    display: block; width: 100%;
+    padding: 16px; border-radius: 16px;
+    font-size: 16px; font-weight: 700;
+    text-decoration: none; cursor: pointer; border: none;
+    margin-bottom: 10px;
+  }
+  .btn-primary { background: #3E7B7B; color: #FFFFFF; }
+  .btn-secondary {
+    background: #FFFFFF; color: #2E5C5C;
+    border: 1.5px solid #3E7B7B;
+  }
+  .hint { font-size: 12px; color: #AEB0B6; margin-top: 14px; }
+</style>
+</head>
+<body>
+  <div class="card">
+    <div class="logo">🙏</div>
+    <div class="brand">✦ 기도시간 ✦</div>
+    <h1 id="title">기도시간 앱으로 이동 중...</h1>
+    <p id="desc">공유받은 기도를 앱에서 바로 추가할 수 있어요</p>
+    <button class="btn btn-primary" id="openApp">앱에서 열기</button>
+    <a class="btn btn-secondary" id="storeLink"
+       href="https://play.google.com/store/apps/details?id=com.prayertimeeveryday.app">
+      앱 설치하기 (Google Play)
+    </a>
+    <div class="hint">앱이 설치되어 있다면 자동으로 열립니다</div>
+  </div>
+
+<script>
+(function () {
+  // 해시 fragment에서 데이터 추출 (#d=... — 서버 로그에 남지 않음)
+  var match = (location.hash || '').match(/[#&]d=([A-Za-z0-9\-_]+)/);
+  var data = match ? match[1] : '';
+  var deepLink = data
+    ? 'prayerlock://import?d=' + data
+    : 'prayerlock://';
+
+  function openApp() {
+    window.location.href = deepLink;
+  }
+
+  document.getElementById('openApp').addEventListener('click', openApp);
+
+  // 자동 시도: 페이지 로드 직후 앱 열기 시도
+  // 앱이 없으면 아무 일도 안 일어남 → 사용자가 보이는 버튼으로 선택
+  if (data) {
+    setTimeout(openApp, 600);
+  } else {
+    document.getElementById('title').textContent = '기도시간';
+    document.getElementById('desc').textContent = '매일의 기도를 지켜주는 앱이에요';
+  }
+})();
+</script>
+</body>
+</html>
